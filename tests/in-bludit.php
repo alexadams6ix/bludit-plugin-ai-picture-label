@@ -184,7 +184,7 @@ if (getenv('SHOW')) {
     $list[$key]['title'] = 'Two pictures for the shop window';
     $list[$key]['coverImage'] = '';
     file_put_contents($database, $first . "\n" . json_encode($list));
-    write("<p>This one came out of an image model:</p><p><img src=\"$up/room.jpg\" alt=\"\"></p><p>And this one we drew ourselves:</p><p><img src=\"$up/shelf.png\" alt=\"\"></p>");
+    write("<p>This one came out of an image model:</p><p><img style=\"width:330px\" src=\"$up/room.jpg\" alt=\"\"></p><p>And this one we drew ourselves:</p><p><img style=\"width:200px\" src=\"$up/shelf.png\" alt=\"\"></p>");
     file_put_contents("$bludit/settings.html", str_replace('<head>', "<head><base href=\"$site/admin/\">", ask('/admin/configure-plugin/pluginAiPictureLabel')));
     file_put_contents("$bludit/../ready", $key);
     sleep(60);

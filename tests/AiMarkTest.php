@@ -194,7 +194,8 @@ final class AiMarkTest extends TestCase
         $file = tempnam(sys_get_temp_dir(), 'mark');
         file_put_contents($file, $bytes);
         unset($bytes);
-        if (function_exists('memory_reset_peak_usage')) { // PHP 8.2
+        $measure = function_exists('memory_reset_peak_usage'); // since PHP 8.2
+        if ($measure) {
             memory_reset_peak_usage();
         }
         $before = memory_get_usage();
@@ -205,6 +206,8 @@ final class AiMarkTest extends TestCase
             unlink($file);
         }
         $this->assertLessThan(3, microtime(true) - $start);
-        $this->assertLessThan(64 * 1024 * 1024, memory_get_peak_usage() - $before);
+        if ($measure) {
+            $this->assertLessThan(64 * 1024 * 1024, memory_get_peak_usage() - $before);
+        }
     }
 }
