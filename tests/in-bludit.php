@@ -180,11 +180,11 @@ if (getenv('SHOW')) {
     // For the pictures of this plugin: leaves a page and the settings open for a minute.
     array_map('unlink', array_merge(glob("$uploads/*.jpg"), glob("$own/*.jpg")));
     copy(__DIR__ . '/pictures/room.jpg', "$uploads/room.jpg");
-    copy(__DIR__ . '/pictures/plain.png', "$uploads/shelf.png");
-    $list[$key]['title'] = 'Two pictures for the shop window';
+    copy(__DIR__ . '/pictures/plain.png', "$uploads/copy.png");
+    $list[$key]['title'] = 'A room for the shop window';
     $list[$key]['coverImage'] = '';
     file_put_contents($database, $first . "\n" . json_encode($list));
-    write("<p>This one came out of an image model:</p><p><img style=\"width:330px\" src=\"$up/room.jpg\" alt=\"\"></p><p>And this one we drew ourselves:</p><p><img style=\"width:200px\" src=\"$up/shelf.png\" alt=\"\"></p>");
+    write("<p>This one came out of an image model:</p><p><img style=\"width:240px\" src=\"$up/room.jpg\" alt=\"\"></p><p>The same picture after a program dropped the note:</p><p><img style=\"width:130px\" src=\"$up/copy.png\" alt=\"\"></p>");
     file_put_contents("$bludit/settings.html", str_replace('<head>', "<head><base href=\"$site/admin/\">", ask('/admin/configure-plugin/pluginAiPictureLabel')));
     file_put_contents("$bludit/../ready", $key);
     sleep(60);
