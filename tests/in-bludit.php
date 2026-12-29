@@ -5,7 +5,7 @@ declare(strict_types=1);
 /**
  * Installs a real Bludit, switches the plugin on in the admin panel, and looks at the pages a visitor gets.
  * Run: php tests/in-bludit.php <an empty copy of Bludit> [port]
- * SERVER_PHP=php7.4 runs the site with another PHP than this script.
+ * SERVER_PHP=php8.0 runs the site with another PHP than this script.
  */
 
 require __DIR__ . '/pictures.php';
