@@ -26,7 +26,7 @@ function ask(string $address, ?array $form = null): string
 {
     global $site, $jar;
     $request = curl_init($site . $address);
-    curl_setopt_array($request, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_COOKIEJAR => $jar, CURLOPT_COOKIEFILE => $jar, CURLOPT_TIMEOUT => 60]);
+    curl_setopt_array($request, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_COOKIEJAR => $jar, CURLOPT_COOKIEFILE => $jar, CURLOPT_TIMEOUT => 60, CURLOPT_HTTPHEADER => ['Accept-Language: en-US,en']]);
     if ($form !== null) {
         curl_setopt($request, CURLOPT_POSTFIELDS, http_build_query($form));
     }
@@ -91,13 +91,17 @@ file_put_contents("$bludit/bl-content/outside.jpg", $files['made.jpg']);
 
 $up = '/bl-content/uploads';
 $text = "<p>Before</p><p><img src=\"$site$up/made.jpg\" alt=\"A fox > a hare\"></p>";
-check('nothing changes before the plugin is on', str_contains(write($text), 'made.jpg') && lines(ask("/$key")) === []);
+$page = write($text);
+check('nothing changes before the plugin is on', str_contains($page, 'made.jpg') && lines($page) === []);
+if (!str_contains($page, 'made.jpg')) {
+    exit("The site does not answer.\n");
+}
 
 $page = ask('/admin/');
 ask('/admin/', ['tokenCSRF' => token($page), 'username' => 'admin', 'password' => 'only-for-this-test', 'save' => '']);
 $settings = ask('/admin/install-plugin/pluginAiPictureLabel');
 check('the settings page opens', str_contains($settings, 'name="onlyGenerated"'), substr(strip_tags($settings), 0, 400));
-check('it lists the marked pictures', str_contains($settings, '8 of 8') || preg_match('/7 of 7 pictures looked at, 5 carry a note/', $settings) === 1, substr(strip_tags(strstr($settings, 'Pictures with a note') ?: $settings), 0, 600));
+check('it lists the marked pictures', str_contains($settings, '7 of 7 pictures looked at, 5 carry a note'), substr(strip_tags(strstr($settings, 'Pictures with a note') ?: $settings), 0, 600));
 check('it does not warn about the version of Bludit', !str_contains($settings, 'may not be supported'));
 
 $page = write($text);

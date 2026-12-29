@@ -61,7 +61,7 @@ class pluginAiPictureLabel extends Plugin
 		global $L, $page;
 
 		$cover = $this->getValue('cover') && is_object($page) ? $page->coverImage() : false;
-		$label = $cover ? $this->label($cover, $L->get('ai-picture-label-cover') . ' ') : '';
+		$label = $cover ? $this->line($cover, $L->get('ai-picture-label-cover') . ' ') : '';
 		$this->remember();
 
 		return $label;
@@ -177,7 +177,7 @@ class pluginAiPictureLabel extends Plugin
 				// Plugins that load pictures late keep the address in data-src.
 				preg_match_all('~\s(?:data-)?src\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s"\'>]+))~i', $tag[0], $addresses, PREG_SET_ORDER);
 				foreach ($addresses as $address) {
-					$label = $this->label(html_entity_decode(end($address), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+					$label = $this->line(html_entity_decode(end($address), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
 					if ($label !== '') {
 						return $found[0] . $label;
 					}
@@ -191,7 +191,7 @@ class pluginAiPictureLabel extends Plugin
 		return $labelled === null ? $html : $labelled;
 	}
 
-	private function label($address, $before = '')
+	private function line($address, $before = '')
 	{
 		list($status, $source) = $this->status(trim($address));
 		if ($status === '' || ($status === 'altered' && $this->getValue('onlyGenerated'))) {
