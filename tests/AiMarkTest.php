@@ -194,7 +194,9 @@ final class AiMarkTest extends TestCase
         $file = tempnam(sys_get_temp_dir(), 'mark');
         file_put_contents($file, $bytes);
         unset($bytes);
-        memory_reset_peak_usage();
+        if (function_exists('memory_reset_peak_usage')) { // PHP 8.2
+            memory_reset_peak_usage();
+        }
         $before = memory_get_usage();
         $start = microtime(true);
         try {

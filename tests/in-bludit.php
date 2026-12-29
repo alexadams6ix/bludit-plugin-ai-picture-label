@@ -49,7 +49,7 @@ function lines(string $page): array
     return array_map(fn ($line) => $line[2] . ($line[1] === '' ? '' : " [$line[1]]"), $found);
 }
 
-/** What stands in the text of the page, without head, theme and sidebar. */
+/** Puts this text into the page and returns the page as a visitor gets it. */
 function write(string $text): string
 {
     global $bludit, $key;
@@ -161,7 +161,11 @@ $database = "$bludit/bl-content/databases/pages.php";
 $stored = file_get_contents($database);
 [$first, $json] = explode("\n", $stored, 2);
 $list = json_decode($json, true);
-$list[$key]['coverImage'] = 'made.jpg';
+$list[$key]['coverImage'] = 'cover.jpg';
+// Bludit keeps the pictures of a page in a folder of their own.
+$own = "$uploads/pages/{$list[$key]['uuid']}";
+@mkdir($own, 0755, true);
+copy("$uploads/made.jpg", "$own/cover.jpg");
 file_put_contents($database, $first . "\n" . json_encode($list));
 $page = write('<p>Only words</p>');
 check('the cover has its line at the top', lines($page) === ['Cover picture: Made with AI [Content Credentials]'], implode(', ', lines($page)));
@@ -172,12 +176,19 @@ check('the cover line can be switched off', lines(ask("/$key")) === []);
 unlink("$uploads/changed.png");
 ask('/admin/configure-plugin/pluginAiPictureLabel');
 check('a picture that is gone is forgotten', !str_contains((string) file_get_contents($seen), 'changed.png'));
-$screen = getenv('PICTURE');
-if ($screen) {
+if (getenv('SHOW')) {
+    // For the pictures of this plugin: leaves a page and the settings open for a minute.
+    array_map('unlink', array_merge(glob("$uploads/*.jpg"), glob("$own/*.jpg")));
+    copy(__DIR__ . '/pictures/room.jpg', "$uploads/room.jpg");
+    copy(__DIR__ . '/pictures/plain.png', "$uploads/shelf.png");
+    $list[$key]['title'] = 'Two pictures for the shop window';
+    $list[$key]['coverImage'] = '';
+    file_put_contents($database, $first . "\n" . json_encode($list));
+    write("<p>This one came out of an image model:</p><p><img src=\"$up/room.jpg\" alt=\"\"></p><p>And this one we drew ourselves:</p><p><img src=\"$up/shelf.png\" alt=\"\"></p>");
+    file_put_contents("$bludit/settings.html", str_replace('<head>', "<head><base href=\"$site/admin/\">", ask('/admin/configure-plugin/pluginAiPictureLabel')));
     file_put_contents("$bludit/../ready", $key);
-    sleep((int) $screen);
+    sleep(60);
 }
-$plugins = ask('/admin/plugins');
 ask('/admin/uninstall-plugin/pluginAiPictureLabel');
 check('after it is switched off nothing is left', !is_dir("$bludit/bl-content/workspaces/ai-picture-label") && lines(write("<img src=\"$up/made.jpg\">")) === []);
 

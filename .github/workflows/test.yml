@@ -34,6 +34,19 @@ jobs:
       - run: php tests/in-bludit.php ../bludit
       - if: failure()
         run: tail -40 ../server.log
+      - if: matrix.php == '8.4'
+        name: Pictures of the page and the settings
+        run: |
+          git clone -q --depth 1 --branch ${{ matrix.bludit }} https://github.com/bludit/bludit ../show
+          SHOW=1 php tests/in-bludit.php ../show 8124 > ../show.log & 
+          for i in $(seq 60); do [ -f ../ready ] && break; sleep 1; done
+          mkdir -p shots && shot() { google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=$2 --screenshot=shots/$1.png "http://127.0.0.1:8124/$3"; }
+          shot page 800,1100 "$(cat ../ready)"; shot phone 500,900 "$(cat ../ready)"; shot settings 1200,1500 settings.html
+      - if: matrix.php == '8.4'
+        uses: actions/upload-artifact@v7
+        with:
+          name: pictures
+          path: shots
 
   old-php:
     runs-on: ubuntu-latest
