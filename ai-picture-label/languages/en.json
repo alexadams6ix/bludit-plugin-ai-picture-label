@@ -16,5 +16,7 @@
 	"ai-picture-label-never-tip": "One per line, as above.",
 	"ai-picture-label-needs": "This plugin needs PHP 8.1 or newer with the DOM extension. Until then only the pictures you name below get a line.",
 	"ai-picture-label-found": "Pictures with a note",
-	"ai-picture-label-looked": "{looked} of {all} pictures looked at, {found} carry a note."
+	"ai-picture-label-looked": "{looked} pictures looked at, {found} carry a note.",
+	"ai-picture-label-rest": "There are more. Open this page again to go on.",
+	"ai-picture-label-rows": "The table shows the first {rows}."
 }

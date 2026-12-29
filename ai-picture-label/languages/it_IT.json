@@ -3,18 +3,20 @@
 		"name": "AI Picture Label",
 		"description": "Molti programmi scrivono in un'immagine che è stata creata con l'IA. Questo plugin legge la nota sul tuo server e la mostra sotto l'immagine. Un'immagine senza nota non ha alcuna riga."
 	},
-	"ai-picture-label-generated": "Creato con l'IA",
-	"ai-picture-label-altered": "Modificato con l'IA",
+	"ai-picture-label-generated": "Creata con l'IA",
+	"ai-picture-label-altered": "Modificata con l'IA",
 	"ai-picture-label-cover": "Immagine di copertina:",
 	"ai-picture-label-words-generated": "Testo sotto un'immagine creata con l'IA",
 	"ai-picture-label-words-altered": "Testo sotto un'immagine modificata con l'IA",
 	"ai-picture-label-only-generated": "Nessuna riga sotto le immagini solo modificate con l'IA",
 	"ai-picture-label-show-cover": "Riga per l'immagine di copertina, in cima alla pagina",
-	"ai-picture-label-more": "Immagini create con l'IA il cui file non lo dice",
+	"ai-picture-label-more": "Immagini create con l'IA il cui file non lo indica",
 	"ai-picture-label-more-tip": "Una per riga: il nome del file o l'indirizzo completo di un'immagine su un altro sito.",
 	"ai-picture-label-never": "Immagini che non hanno mai una riga",
 	"ai-picture-label-never-tip": "Una per riga, come sopra.",
 	"ai-picture-label-needs": "Questo plugin richiede PHP 8.1 o successivo con l'estensione DOM. Fino ad allora hanno una riga solo le immagini indicate qui sotto.",
 	"ai-picture-label-found": "Immagini con una nota",
-	"ai-picture-label-looked": "{looked} immagini su {all} esaminate, {found} hanno una nota."
+	"ai-picture-label-looked": "{looked} immagini esaminate, {found} hanno una nota.",
+	"ai-picture-label-rest": "Ce ne sono altre. Riapri questa pagina per continuare.",
+	"ai-picture-label-rows": "La tabella mostra le prime {rows}."
 }

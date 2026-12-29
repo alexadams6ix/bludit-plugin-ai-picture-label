@@ -5,6 +5,7 @@ declare(strict_types=1);
 /**
  * Installs a real Bludit, switches the plugin on in the admin panel, and looks at the pages a visitor gets.
  * Run: php tests/in-bludit.php <an empty copy of Bludit> [port]
+ * SERVER_PHP=php7.4 runs the site with another PHP than this script.
  */
 
 require __DIR__ . '/pictures.php';
@@ -59,7 +60,11 @@ function write(string $text): string
 }
 
 passthru('cp -R ' . escapeshellarg(dirname(__DIR__) . '/ai-picture-label') . ' ' . escapeshellarg("$bludit/bl-plugins/"));
-$server = proc_open(['php', '-d', 'display_errors=0', '-d', 'log_errors=1', '-d', 'error_reporting=-1', '-S', "127.0.0.1:$port", '-t', $bludit], [1 => ['file', $log, 'w'], 2 => ['file', $log, 'a']], $pipes, $bludit);
+// Bludit silences everything but fatal errors. Here every notice counts.
+$init = "$bludit/bl-kernel/boot/init.php";
+file_put_contents($init, str_replace('error_reporting(E_ERROR);', 'error_reporting(E_ALL);', file_get_contents($init), $silenced));
+check('every notice of the site is written down', $silenced === 1);
+$server = proc_open([getenv('SERVER_PHP') ?: 'php', '-d', 'display_errors=0', '-d', 'log_errors=1', '-d', 'error_reporting=-1', '-S', "127.0.0.1:$port", '-t', $bludit], [1 => ['file', $log, 'w'], 2 => ['file', $log, 'a']], $pipes, $bludit);
 register_shutdown_function(fn () => proc_terminate($server));
 for ($i = 0; $i < 50 && !@fsockopen('127.0.0.1', (int) $port); $i++) {
     usleep(100000);
@@ -84,7 +89,10 @@ $files = [
 foreach ($files as $name => $bytes) {
     file_put_contents("$uploads/$name", $bytes);
 }
+// Bludit keeps the pictures of a page in one folder and links it a second time under the name of the page.
 @mkdir("$uploads/pages/0123456789abcdef", 0755, true);
+symlink("$uploads/pages/0123456789abcdef", "$uploads/pages/a-page");
+symlink($uploads, "$uploads/round-and-round");
 copy("$uploads/made.jpg", "$uploads/pages/0123456789abcdef/own.jpg");
 file_put_contents("$uploads/thumbnails/made.jpg", jpeg());
 file_put_contents("$bludit/bl-content/outside.jpg", $files['made.jpg']);
@@ -101,7 +109,14 @@ $page = ask('/admin/');
 ask('/admin/', ['tokenCSRF' => token($page), 'username' => 'admin', 'password' => 'only-for-this-test', 'save' => '']);
 $settings = ask('/admin/install-plugin/pluginAiPictureLabel');
 check('the settings page opens', str_contains($settings, 'name="onlyGenerated"'), substr(strip_tags($settings), 0, 400));
-check('it lists the marked pictures', str_contains($settings, '7 of 7 pictures looked at, 5 carry a note'), substr(strip_tags(strstr($settings, 'Pictures with a note') ?: $settings), 0, 600));
+if (getenv('SERVER_PHP')) {
+    check('an old PHP is told so', str_contains($settings, 'needs PHP 8.1 or newer'));
+    ask('/admin/configure-plugin/pluginAiPictureLabel', ['tokenCSRF' => token($settings), 'save' => '', 'more' => 'photo.jpg']);
+    $page = write("<img src=\"$up/made.jpg\"><img src=\"$up/photo.jpg\">");
+    check('there only the named pictures get a line', lines($page) === ['Made with AI'], implode(', ', lines($page)));
+    finish();
+}
+check('it lists the marked pictures, each one once', str_contains($settings, '7 pictures looked at, 5 carry a note.</p>') && substr_count($settings, 'own.jpg') === 1, substr(strip_tags(strstr($settings, 'Pictures with a note') ?: $settings), 0, 600));
 check('it does not warn about the version of Bludit', !str_contains($settings, 'may not be supported'));
 
 $page = write($text);
@@ -117,6 +132,29 @@ check('thumbnails, pictures of one page, pictures that load late', count(lines($
 
 $page = write("<picture><source srcset=\"$up/made.webp\"><img src=\"$up/made.jpg\"></picture><a href=\"/\"><img src=\"$up/made.jpg\"></a>");
 check('the line stands behind a picture element, not in it', str_contains($page, '</picture><span class="ai-picture-label"') && count(lines($page)) === 2);
+
+check('behind a link too, when there is only the picture in it', str_contains($page, '</a><span class="ai-picture-label"'));
+
+$page = write("<img src=\"$up/photo.jpg\" srcset=\"$up/photo.jpg 400w, $up/made.jpg 800w\"><picture><source srcset='$up/changed.png, $up/photo.jpg 2x'><img src=\"$up/photo.jpg\"></picture>");
+check('the other sizes of a picture', lines($page) === ['Made with AI [Content Credentials]', 'Changed with AI [Content Credentials]'], implode(', ', lines($page)));
+
+$inside = "<div data-content=\"<img src='$up/made.jpg'><b>\">A</div><img alt=\"See src='$up/made.jpg'\" src=\"$up/photo.jpg\"><img-compare src=\"$up/made.jpg\"></img-compare>";
+$page = write($inside);
+check('the insides of other tags stay as they are', str_contains($page, $inside), implode(', ', lines($page)));
+
+$page = write("<picture><img src=\"$up/made.jpg\"><p><img src=\"$up/changed.png\"></p><picture><img src=\"$up/photo.jpg\"></picture>");
+check('a picture element that is never closed', count(lines($page)) === 2 && strpos($page, 'made.jpg"><span') !== false, implode(', ', lines($page)));
+
+$long = str_repeat('if (a < b) { c(-1); } ', 60000);
+$page = write("<script>$long</script><!-- $long --><p title=\"$long\"><img src=\"$up/made.jpg\"></p><picture>$long");
+check('a page of 5 MB', count(lines($page)) === 1, strlen($page) . ' bytes, ' . implode(', ', lines($page)));
+
+copy("$uploads/made.jpg", "$uploads/fox..jpg");
+file_put_contents("$uploads/old.png", $files['changed.png']);
+$page = write("<img src=\"$up/fox..jpg\"><img src=\"$up/thumbnails/old.jpg\">");
+check('two dots in a name, and a thumbnail of an older Bludit', count(lines($page)) === 2, implode(', ', lines($page)));
+unlink("$uploads/fox..jpg");
+unlink("$uploads/old.png");
 
 $page = write("<script>var a = '<img src=\"$up/made.jpg\">';</script><!-- <img src=\"$up/made.jpg\"> --><textarea><img src=\"$up/made.jpg\"></textarea>");
 check('scripts, comments and text fields stay as they are', lines($page) === [], implode(', ', lines($page)));
@@ -145,6 +183,21 @@ clearstatcache();
 check('a second visit writes nothing', filemtime($seen) === $before - 100);
 file_put_contents($seen, '{"broken');
 check('a damaged file of notes does no harm', count(lines(ask("/$key"))) === 1);
+check('and is written again', str_contains((string) file_get_contents($seen), 'Content Credentials'));
+array_map('unlink', glob(dirname($seen) . '/*'));
+rmdir(dirname($seen));
+check('a folder that is gone comes back', count(lines(ask("/$key"))) === 1 && is_file($seen) && count(glob(dirname($seen) . '/*')) === 1);
+
+// Two plugins of Bludit that change the page after this one was asked first.
+write("<p>A hedgehog</p><p><img src=\"$up/made.jpg\"></p>");
+ask('/admin/install-plugin/pluginCustomFieldsParser');
+check('together with Custom fields parser', count(lines(ask("/$key"))) === 1);
+ask('/admin/uninstall-plugin/pluginCustomFieldsParser');
+ask('/admin/install-plugin/pluginSearch');
+$found = ask('/search/hedgehog');
+check('in the results of Search', !str_contains($found, 'made.jpg') || count(lines($found)) === substr_count($found, 'made.jpg'), implode(', ', lines($found)));
+echo '     Search shows ', substr_count($found, 'made.jpg'), " pictures here\n";
+ask('/admin/uninstall-plugin/pluginSearch');
 
 $set = function (array $fields) {
     $page = ask('/admin/configure-plugin/pluginAiPictureLabel');
@@ -169,6 +222,7 @@ copy("$uploads/made.jpg", "$own/cover.jpg");
 file_put_contents($database, $first . "\n" . json_encode($list));
 $page = write('<p>Only words</p>');
 check('the cover has its line at the top', lines($page) === ['Cover picture: Made with AI [Content Credentials]'], implode(', ', lines($page)));
+check('but not in a list of pages', !str_contains(ask('/'), 'Cover picture:'));
 $set(['cover' => 'false']);
 check('the cover line can be switched off', lines(ask("/$key")) === []);
 
@@ -192,8 +246,21 @@ if (getenv('SHOW')) {
 ask('/admin/uninstall-plugin/pluginAiPictureLabel');
 check('after it is switched off nothing is left', !is_dir("$bludit/bl-content/workspaces/ai-picture-label") && lines(write("<img src=\"$up/made.jpg\">")) === []);
 
-$errors = preg_grep('/PHP (Warning|Fatal|Parse|Deprecated|Notice|Recoverable)|AI Picture Label/', file($log));
-check('no error in the log of the server', !preg_grep('/ai-picture-label|AI Picture Label|pluginAiPictureLabel/i', $errors), implode('', array_slice($errors, 0, 8)));
+foreach (glob("$bludit/bl-languages/*.json") as $file) {
+    $language = basename($file, '.json');
+    $ours = dirname(__DIR__) . '/ai-picture-label/languages/';
+    if (glob($ours . substr($language, 0, 2) . '*.json')) {
+        check("every kind of the language: $language", is_file("$ours$language.json"));
+    }
+}
+finish();
 
-echo $failed ? "$failed failed\n" : "all right\n";
-exit($failed ? 1 : 0);
+function finish(): never
+{
+    global $log, $failed;
+    $errors = preg_grep('/PHP (Warning|Fatal|Parse|Deprecated|Notice|Recoverable)|AI Picture Label/', file($log));
+    check('no error in the log of the server', !preg_grep('/ai-picture-label|AI Picture Label|pluginAiPictureLabel/i', $errors), implode('', array_slice($errors, 0, 8)));
+
+    echo $failed ? "$failed failed\n" : "all right\n";
+    exit($failed ? 1 : 0);
+}

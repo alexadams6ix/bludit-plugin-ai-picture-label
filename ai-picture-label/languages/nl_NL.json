@@ -1,7 +1,7 @@
 {
 	"plugin-data": {
 		"name": "AI Picture Label",
-		"description": "Veel programma's schrijven in een afbeelding dat die met AI is gemaakt. Deze plugin leest die notitie op je eigen server en toont haar onder de afbeelding. Een afbeelding zonder notitie krijgt geen regel."
+		"description": "Veel programma's schrijven in een afbeelding dat die met AI is gemaakt. Deze plugin leest die notitie op je eigen server en toont die onder de afbeelding. Een afbeelding zonder notitie krijgt geen regel."
 	},
 	"ai-picture-label-generated": "Gemaakt met AI",
 	"ai-picture-label-altered": "Aangepast met AI",
@@ -10,11 +10,13 @@
 	"ai-picture-label-words-altered": "Tekst onder een afbeelding die met AI is aangepast",
 	"ai-picture-label-only-generated": "Geen regel onder afbeeldingen die alleen met AI zijn aangepast",
 	"ai-picture-label-show-cover": "Regel voor de omslagafbeelding, boven aan de pagina",
-	"ai-picture-label-more": "Met AI gemaakte afbeeldingen waarvan het bestand dat niet zegt",
+	"ai-picture-label-more": "Met AI gemaakte afbeeldingen waarvan het bestand dat niet vermeldt",
 	"ai-picture-label-more-tip": "Eén per regel: de bestandsnaam of het volledige adres van een afbeelding op een andere website.",
 	"ai-picture-label-never": "Afbeeldingen die nooit een regel krijgen",
 	"ai-picture-label-never-tip": "Eén per regel, zoals hierboven.",
 	"ai-picture-label-needs": "Deze plugin heeft PHP 8.1 of nieuwer met de DOM-extensie nodig. Tot die tijd krijgen alleen de afbeeldingen die je hieronder noemt een regel.",
 	"ai-picture-label-found": "Afbeeldingen met een notitie",
-	"ai-picture-label-looked": "{looked} van {all} afbeeldingen bekeken, {found} met een notitie."
+	"ai-picture-label-looked": "{looked} afbeeldingen bekeken, {found} met een notitie.",
+	"ai-picture-label-rest": "Er zijn er nog meer. Open deze pagina opnieuw om verder te gaan.",
+	"ai-picture-label-rows": "De tabel toont de eerste {rows}."
 }

@@ -1,0 +1,22 @@
+{
+	"plugin-data": {
+		"name": "AI Picture Label",
+		"description": "Muitos programas escrevem dentro de uma imagem que ela foi criada com IA. Este plugin lê essa nota no seu servidor e mostra-a por baixo da imagem. Uma imagem sem nota fica sem linha."
+	},
+	"ai-picture-label-generated": "Criada com IA",
+	"ai-picture-label-altered": "Alterada com IA",
+	"ai-picture-label-cover": "Imagem de capa:",
+	"ai-picture-label-words-generated": "Texto por baixo de uma imagem criada com IA",
+	"ai-picture-label-words-altered": "Texto por baixo de uma imagem alterada com IA",
+	"ai-picture-label-only-generated": "Sem linha por baixo de imagens que só foram alteradas com IA",
+	"ai-picture-label-show-cover": "Linha para a imagem de capa, no início da página",
+	"ai-picture-label-more": "Imagens criadas com IA cujo ficheiro não indica isso",
+	"ai-picture-label-more-tip": "Uma por linha: o nome do ficheiro ou o endereço completo de uma imagem em outro site.",
+	"ai-picture-label-never": "Imagens que nunca recebem linha",
+	"ai-picture-label-never-tip": "Uma por linha, como acima.",
+	"ai-picture-label-needs": "Este plugin precisa do PHP 8.1 ou mais recente com a extensão DOM. Até lá, só as imagens indicadas abaixo recebem linha.",
+	"ai-picture-label-found": "Imagens com nota",
+	"ai-picture-label-looked": "{looked} imagens examinadas, {found} têm uma nota.",
+	"ai-picture-label-rest": "Há mais. Abra novamente esta página para continuar.",
+	"ai-picture-label-rows": "A tabela mostra as primeiras {rows}."
+}

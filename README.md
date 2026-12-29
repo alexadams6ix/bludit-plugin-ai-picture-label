@@ -24,18 +24,20 @@ It works with Bludit 3.19 to 3.22 and needs PHP 8.1 or newer with the DOM extens
 | The AIGC label of the Chinese standard GB 45438-2025 | Qwen and others in China |
 
 It reads JPEG, PNG, WebP and AVIF files in `bl-content/uploads`. Hold the mouse over a line to see which note it was. A
-picture is read once and again only when the file changes.
+picture is read once, and again when the file changes. When a page shows many new pictures, the plugin stops reading after two
+seconds, so that nobody waits, and goes on with the next visit.
 
 ## Settings
 
 - Your own words for the two lines. Without them, the line is in the language of your site: English, German, Spanish, French,
-  Italian, Dutch or Brazilian Portuguese.
+  Italian, Dutch or Portuguese.
 - No line under pictures that were only changed with AI, for example a photo with a new background.
-- A line for the cover picture, at the top of the page.
+- A line for the cover picture, at the top of its page. Lists of pages show no line for covers.
 - A list of pictures that were made with AI although the file doesn't say so, also on other websites.
 - A list of pictures that never get a line.
 
-Below the settings stands a table of all pictures on your site that carry a note.
+Below the settings stands a table of the pictures that carry a note, the first 200 of them. On a large site it takes a few
+visits of that page until all pictures have been looked at.
 
 ## What it cannot do
 
@@ -43,7 +45,9 @@ Below the settings stands a table of all pictures on your site that carry a note
   messengers remove it.
 - The plugin believes the file. It does not check the signature of Content Credentials.
 - The line does not appear in the RSS feed, in the API, or in pictures that a theme or a script adds to the page.
-- The line for the cover needs a theme that calls `pageBegin`. The themes that come with Bludit do.
+- The line for the cover needs a theme that calls `pageBegin`, as the themes that come with Bludit do. Popeye shows no covers:
+  switch the line off there.
+- Bludit's reading time counts the words of the lines too.
 - It does not settle a legal duty. The European Union's rules on deepfakes, for example, apply to the people who make and
   publish them, with or without this line.
 
@@ -54,7 +58,8 @@ The line is `<span class="ai-picture-label">`. Your theme can style that class.
 ## Develop
 
 `phpunit` runs the tests of the reader. `php tests/in-bludit.php <an empty copy of Bludit>` installs that copy, switches the
-plugin on and looks at the pages a visitor gets. GitHub runs both with Bludit 3.19 to 3.22 on PHP 8.1 to 8.5.
+plugin on and looks at the pages a visitor gets. GitHub runs both
+with Bludit 3.19, 3.20, 3.21 and 3.22 on PHP 8.1 to 8.5.
 
 Made by the [imagera.ai](https://imagera.ai/) team. The same reader exists for
 [Kirby](https://github.com/alexadams6ix/kirby-ai-marks), [Grav](https://github.com/alexadams6ix/grav-plugin-ai-mark-reader),

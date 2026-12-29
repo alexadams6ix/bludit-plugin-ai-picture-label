@@ -16,7 +16,7 @@ jobs:
       matrix:
         include:
           - { php: "8.1", bludit: "3.19.0" }
-          - { php: "8.2", bludit: "3.22.0" }
+          - { php: "8.2", bludit: "3.20.0" }
           - { php: "8.3", bludit: "3.21.1" }
           - { php: "8.4", bludit: "3.22.0" }
           - { php: "8.5", bludit: "3.22.0" }
@@ -50,11 +50,20 @@ jobs:
 
   old-php:
     runs-on: ubuntu-latest
-    name: PHP 7.4 loads the plugin and warns
+    name: PHP 7.4 shows a warning and the named pictures
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: "7.4"
+          extensions: gd, dom, mbstring
           coverage: none
-      - run: php -l ai-picture-label/plugin.php
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: gd, dom, mbstring, curl
+          coverage: none
+      - run: git clone -q --depth 1 --branch 3.22.0 https://github.com/bludit/bludit ../bludit
+      - run: SERVER_PHP=php7.4 php tests/in-bludit.php ../bludit
+      - if: failure()
+        run: tail -40 ../server.log

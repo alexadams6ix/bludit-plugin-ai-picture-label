@@ -11,10 +11,12 @@
 	"ai-picture-label-only-generated": "Keine Zeile unter Bildern, die nur mit KI verändert wurden",
 	"ai-picture-label-show-cover": "Zeile für das Titelbild, ganz oben auf der Seite",
 	"ai-picture-label-more": "Mit KI erstellte Bilder, in deren Datei das nicht steht",
-	"ai-picture-label-more-tip": "Eins pro Zeile: der Dateiname oder die ganze Adresse eines Bildes auf einer anderen Website.",
+	"ai-picture-label-more-tip": "Ein Bild pro Zeile: der Dateiname oder die vollständige Adresse eines Bildes auf einer anderen Website.",
 	"ai-picture-label-never": "Bilder, die nie eine Zeile bekommen",
-	"ai-picture-label-never-tip": "Eins pro Zeile, wie oben.",
+	"ai-picture-label-never-tip": "Ein Bild pro Zeile, wie oben.",
 	"ai-picture-label-needs": "Dieses Plugin braucht PHP 8.1 oder neuer mit der DOM-Erweiterung. Bis dahin bekommen nur die Bilder eine Zeile, die du unten nennst.",
 	"ai-picture-label-found": "Bilder mit Vermerk",
-	"ai-picture-label-looked": "{looked} von {all} Bildern angesehen, {found} mit Vermerk."
+	"ai-picture-label-looked": "{looked} Bilder angesehen, {found} mit Vermerk.",
+	"ai-picture-label-rest": "Es gibt noch mehr. Öffne diese Seite noch einmal, dann geht es weiter.",
+	"ai-picture-label-rows": "Die Tabelle zeigt die ersten {rows}."
 }
