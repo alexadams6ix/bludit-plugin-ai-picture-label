@@ -1,0 +1,47 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bludit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: "8.1", bludit: "3.19.0" }
+          - { php: "8.2", bludit: "3.22.0" }
+          - { php: "8.3", bludit: "3.21.1" }
+          - { php: "8.4", bludit: "3.22.0" }
+          - { php: "8.5", bludit: "3.22.0" }
+    name: Bludit ${{ matrix.bludit }}, PHP ${{ matrix.php }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: gd, dom, mbstring, curl
+          tools: ${{ matrix.php == '8.1' && 'phpunit:10' || 'phpunit:11' }}
+          coverage: none
+      - run: git clone -q --depth 1 --branch ${{ matrix.bludit }} https://github.com/bludit/bludit ../bludit
+      - run: phpunit
+      - run: php tests/in-bludit.php ../bludit
+      - if: failure()
+        run: tail -40 ../server.log
+
+  old-php:
+    runs-on: ubuntu-latest
+    name: PHP 7.4 loads the plugin and warns
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "7.4"
+          coverage: none
+      - run: php -l ai-picture-label/plugin.php

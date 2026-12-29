@@ -1,0 +1,20 @@
+{
+	"plugin-data": {
+		"name": "AI Picture Label",
+		"description": "Viele Programme schreiben in ein Bild, dass es mit KI erstellt wurde. Dieses Plugin liest den Vermerk auf deinem Server und zeigt ihn als Zeile unter dem Bild. Ein Bild ohne Vermerk bekommt keine Zeile."
+	},
+	"ai-picture-label-generated": "Mit KI erstellt",
+	"ai-picture-label-altered": "Mit KI verändert",
+	"ai-picture-label-cover": "Titelbild:",
+	"ai-picture-label-words-generated": "Text unter einem Bild, das mit KI erstellt wurde",
+	"ai-picture-label-words-altered": "Text unter einem Bild, das mit KI verändert wurde",
+	"ai-picture-label-only-generated": "Keine Zeile unter Bildern, die nur mit KI verändert wurden",
+	"ai-picture-label-show-cover": "Zeile für das Titelbild, ganz oben auf der Seite",
+	"ai-picture-label-more": "Mit KI erstellte Bilder, in deren Datei das nicht steht",
+	"ai-picture-label-more-tip": "Eins pro Zeile: der Dateiname oder die ganze Adresse eines Bildes auf einer anderen Website.",
+	"ai-picture-label-never": "Bilder, die nie eine Zeile bekommen",
+	"ai-picture-label-never-tip": "Eins pro Zeile, wie oben.",
+	"ai-picture-label-needs": "Dieses Plugin braucht PHP 8.1 oder neuer mit der DOM-Erweiterung. Bis dahin bekommen nur die Bilder eine Zeile, die du unten nennst.",
+	"ai-picture-label-found": "Bilder mit Vermerk",
+	"ai-picture-label-looked": "{looked} von {all} Bildern angesehen, {found} mit Vermerk."
+}

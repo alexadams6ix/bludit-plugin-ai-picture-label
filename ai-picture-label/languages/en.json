@@ -1,0 +1,20 @@
+{
+	"plugin-data": {
+		"name": "AI Picture Label",
+		"description": "Many programs write into a picture that it was made with AI. This plugin reads that note on your server and shows it as a line under the picture. A picture without a note gets no line."
+	},
+	"ai-picture-label-generated": "Made with AI",
+	"ai-picture-label-altered": "Changed with AI",
+	"ai-picture-label-cover": "Cover picture:",
+	"ai-picture-label-words-generated": "Words under a picture made with AI",
+	"ai-picture-label-words-altered": "Words under a picture changed with AI",
+	"ai-picture-label-only-generated": "No line under pictures that were only changed with AI",
+	"ai-picture-label-show-cover": "Line for the cover picture, at the top of the page",
+	"ai-picture-label-more": "Pictures made with AI whose file does not say so",
+	"ai-picture-label-more-tip": "One per line: the file name, or the full address of a picture on another website.",
+	"ai-picture-label-never": "Pictures that never get a line",
+	"ai-picture-label-never-tip": "One per line, as above.",
+	"ai-picture-label-needs": "This plugin needs PHP 8.1 or newer with the DOM extension. Until then only the pictures you name below get a line.",
+	"ai-picture-label-found": "Pictures with a note",
+	"ai-picture-label-looked": "{looked} of {all} pictures looked at, {found} carry a note."
+}

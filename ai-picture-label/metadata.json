@@ -1,0 +1,10 @@
+{
+	"author": "Imagera",
+	"email": "support@imagera.ai",
+	"website": "https://imagera.ai",
+	"version": "1.0.0",
+	"releaseDate": "2026-12-28",
+	"license": "MIT",
+	"compatible": "3.19,3.20,3.21,3.22",
+	"notes": ""
+}
