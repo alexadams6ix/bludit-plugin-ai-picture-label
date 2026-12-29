@@ -102,7 +102,8 @@ $text = "<p>Before</p><p><img src=\"$site$up/made.jpg\" alt=\"A fox > a hare\"><
 $page = write($text);
 check('nothing changes before the plugin is on', str_contains($page, 'made.jpg') && lines($page) === []);
 if (!str_contains($page, 'made.jpg')) {
-    exit("The site does not answer.\n");
+    echo "The site does not answer.\n", substr(strip_tags($page), 0, 400), "\n";
+    exit(1);
 }
 
 $page = ask('/admin/');
